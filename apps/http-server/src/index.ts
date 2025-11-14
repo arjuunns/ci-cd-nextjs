@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import  express from "express";
 import { prismaClient } from "@repo/db/client";
 
@@ -5,7 +6,7 @@ import { prismaClient } from "@repo/db/client";
 const app = express();
 app.use(express.json());
 
-app.get("/hi", (req, res) => {
+app.get("/", (req, res) => {
     res.send({
         message: "hi there!"
     })
@@ -29,7 +30,7 @@ app.post("/signup", async(req, res) => {
 })
 
 
-app.listen(3000, () => {
-    console.log("server listening on the port 3000");
+app.listen(3003, () => {
+    console.log("server listening on the port 3003");
 
 })

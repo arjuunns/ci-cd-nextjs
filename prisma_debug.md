@@ -250,4 +250,4 @@ This guarantees a single shared client across the monorepo.
 
 > **Critical Rule:** Prisma Client must be generated INSIDE the same workspace that resolves `@prisma/client` at runtime.
 
-Everything else is noise.
+Everything else is noise
