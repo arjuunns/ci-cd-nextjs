@@ -30,7 +30,7 @@ app.post("/signup", async(req, res) => {
 })
 
 
-app.listen(3003, () => {
-    console.log("server listening on the port 3003");
+app.listen(3001, () => {
+    console.log("server listening on the port 3001");
 
 })

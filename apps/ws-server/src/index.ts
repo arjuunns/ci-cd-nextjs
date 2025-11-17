@@ -6,9 +6,9 @@ import { join } from "path";
 // Load .env from packages/prisma
 require('dotenv').config({ path: join(__dirname, '../../..', 'packages', 'prisma', '.env') });
 
-const wss = new WebSocketServer({ port: 8080 });
+const wss = new WebSocketServer({ port: 3002 });
 
-console.log("WS server started on ws://localhost:8080");
+console.log("WS server started on ws://localhost:3002");
 
 wss.on("connection", async (socket) => {
   const user = await prismaClient.users.create({
