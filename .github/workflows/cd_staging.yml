@@ -1,0 +1,28 @@
+name: Deploy to EC2 staging server
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: SSH and deploy
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VM_HOST_STAGING }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd website
+            git pull origin main
+            npm install
+            cd apps/backend
+            npm run build
+            pm2 restart easyplybackend || pm2 start dist/index.js --name easyplybackend
